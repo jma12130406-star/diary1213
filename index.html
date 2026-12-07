@@ -670,19 +670,6 @@ dialog::backdrop{background:rgba(20,18,28,.35)}
 .form .inp{color:var(--ink);font-size:14px}
 .dlg-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .dlg-foot .left{margin-right:auto}
-.lg-help{font-size:13px;color:var(--ink-2);margin:0 0 10px;line-height:1.5}
-.lg-in{width:100%;box-sizing:border-box;font-size:13px;resize:vertical}
-.lg-prev{max-height:300px;overflow:auto;margin-top:10px}
-.lg-sum{font-size:13px;margin-bottom:6px;color:var(--ink-2)}
-.lg-list{list-style:none;margin:0;padding:0;font-size:13px}
-.lg-list li{padding:2px 0}
-.lg-list li.lg-day{font-weight:600;margin-top:6px;color:var(--ink)}
-.lg-list li.sub{padding-left:20px}
-.lg-list li.keep{color:var(--ink-3)}
-.lg-k{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-right:6px;border:1px solid var(--line)}
-.lg-k.add{color:var(--green);border-color:var(--green)}
-.lg-k.mv{color:var(--navy);border-color:var(--navy)}
-.trow.lgi .mid{box-shadow:inset 3px 0 0 #9fb4dc;padding-left:6px}
 .daylist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;max-height:50vh;overflow:auto}
 .daylist button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 10px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:99px;font-size:13px;z-index:50}
@@ -1404,7 +1391,7 @@ function rWeek(){
      ${refs.length?`<div class="dbref">${refs.map(t=>`<span class="chip" title="업무DB"><i class="dot" style="background:${CAT_COLOR[t.cat]||CAT_COLOR[""]}"></i>${esc(t.name)}</span>`).join("")}</div>`:""}</div>
      ${d.items.map((it,j)=>{
        const tkT=(()=>{ const id=effTk(d.items,j); return id?findTask(id):null; })(), tkChip=!it.lv&&tkT;
-       return `<div class="wl trow ${it.s} ${it.lv?"sub":""} ${it.hl?"hl":""} ${it.lg?"lgi":""}" ${it.lg?'title="지출결의 관리장에서 넣은 할 일"':""} ${it.hl?`style="--hl:${esc(it.hl)}"`:""} data-di="${i}" data-j="${j}"><span class="grip" title="끌어서 순서 바꾸기" aria-hidden="true">⠿</span>
+       return `<div class="wl trow ${it.s} ${it.lv?"sub":""} ${it.hl?"hl":""}" ${it.hl?`style="--hl:${esc(it.hl)}"`:""} data-di="${i}" data-j="${j}"><span class="grip" title="끌어서 순서 바꾸기" aria-hidden="true">⠿</span>
         ${it.lv?`<button class="outbtn" data-act="out" title="내어쓰기 (상위 할 일로)" aria-label="내어쓰기">⇤</button>`:""}<button class="chk ${it.s}" data-act="chk" aria-label="완료 표시 (오른쪽 클릭: 진행중·이월·취소)" title="클릭: 완료 · 오른쪽 클릭(길게 누르기): 진행중·이월·취소">${CHK[it.s]}</button>
         <div class="mid"><textarea class="txt" data-act="txt" rows="1" aria-label="${it.lv?"하위 할 일":"할 일"}" title="Enter 새 줄 · Tab 들여쓰기 · Shift+Tab 내어쓰기">${esc(it.t)}</textarea>${it.n||it.from||(it.s==="moved"&&it.to)||tkChip?`<div class="meta">${tkChip?`<button class="tk-chip" data-tkopen="${esc(tkT.id)}" title="연결된 업무 · 눌러서 열기 (하위 할 일도 이 업무를 따라가요)"><i class="dot" style="background:${CAT_COLOR[tkT.cat]||CAT_COLOR[""]}"></i>${esc(tkT.name)}</button>`:""}${it.from?`<button class="mv-chip from" data-goto="${it.from}" title="${md(it.from)}에서 이월된 할 일 · 눌러서 그날로 이동">← ${md(it.from)}에서${it.mv>1?` · ${it.mv}번째`:""}</button>`:""}${it.s==="moved"&&it.to?`<button class="mv-chip to" data-goto="${it.to}" title="${md(it.to)}로 이월함 · 눌러서 그날로 이동">→ ${md(it.to)} 이월</button>`:""}${it.n?`<input data-act="note" value="${esc(it.n)}" aria-label="메모">`:""}</div>`:""}</div>
         <div class="whocol">${(it.who||[]).length?`<span class="whos" data-act="who" role="button" tabindex="0" title="유관자 바꾸기">${whoSorted(it.who).map(whoChip).join("")}</span>`:""}</div>
@@ -1425,7 +1412,7 @@ function rWeek(){
   const lineN=Math.max(26,w.lines.length+4);
   const noteVal=Array.from({length:lineN},(_,k)=>w.lines[k]||"").join("\n");
   $("#view").innerHTML=`
-   <div class="sheet-head" style="margin-bottom:12px"><div class="titlenav"><button class="arrow" id="wp" aria-label="이전 주">‹</button><h2 style="color:var(--ink)"><button class="titlebtn" id="wpick" aria-haspopup="dialog" title="주 선택">${mon.getFullYear()}년 ${mon.getMonth()+1}월 ${Math.ceil(mon.getDate()/7)}주차 <span class="wk-range">${md(ymd(mon))}~${md(ymd(addDays(mon,4)))}</span><span class="caret">▾</span></button></h2><button class="arrow" id="wn" aria-label="다음 주">›</button>${ymd(mon)===ymd(mondayOf(new Date()))?"":`<button class="btn btn-xs" id="wt">이번 주</button>`}<button class="btn btn-xs" id="lgPaste" title="지출결의 관리장에서 복사한 할 일을 날짜에 맞춰 넣어요">관리장 붙여넣기</button></div>
+   <div class="sheet-head" style="margin-bottom:12px"><div class="titlenav"><button class="arrow" id="wp" aria-label="이전 주">‹</button><h2 style="color:var(--ink)"><button class="titlebtn" id="wpick" aria-haspopup="dialog" title="주 선택">${mon.getFullYear()}년 ${mon.getMonth()+1}월 ${Math.ceil(mon.getDate()/7)}주차 <span class="wk-range">${md(ymd(mon))}~${md(ymd(addDays(mon,4)))}</span><span class="caret">▾</span></button></h2><button class="arrow" id="wn" aria-label="다음 주">›</button>${ymd(mon)===ymd(mondayOf(new Date()))?"":`<button class="btn btn-xs" id="wt">이번 주</button>`}</div>
     <div class="wk-progress" style="margin-left:auto"><span>완료 ${done}/${live}</span><div class="bar" style="width:120px"><i style="width:${pct}%;background:var(--green)"></i></div><span class="num">${pct}%</span></div></div>
    <div class="week-spread">
     <div class="page" id="lpage">
@@ -1439,7 +1426,7 @@ function rWeek(){
      <textarea class="freenote" id="fnote" spellcheck="false" aria-label="프리노트 (Enter 다음 줄 · Shift+Enter 줄 나누기)">${esc(noteVal)}</textarea>
     </div>
    </div>`;
-  $("#wp").onclick=()=>{S.weekStart=addDays(S.weekStart,-7);render();}; $("#wn").onclick=()=>{S.weekStart=addDays(S.weekStart,7);render();}; $("#wpick").onclick=e=>{ e.stopPropagation(); if($("#pop")&&popState?.key==="wpick") return dismissWho(); weekPicker($("#wpick")); }; if($("#wt")) $("#wt").onclick=()=>{S.weekStart=mondayOf(new Date());render();}; $("#lgPaste").onclick=ledgerPasteDlg;
+  $("#wp").onclick=()=>{S.weekStart=addDays(S.weekStart,-7);render();}; $("#wn").onclick=()=>{S.weekStart=addDays(S.weekStart,7);render();}; $("#wpick").onclick=e=>{ e.stopPropagation(); if($("#pop")&&popState?.key==="wpick") return dismissWho(); weekPicker($("#wpick")); }; if($("#wt")) $("#wt").onclick=()=>{S.weekStart=mondayOf(new Date());render();};
   $("#topmemo").oninput=e=>{w.top=e.target.value;saveWeekSoon();};
   /* FREE NOTE: one ruled textarea, so a drag can select across lines.
      Enter = go to the next line (keeps that line's text) · Shift+Enter = split the line at the cursor */
@@ -1770,8 +1757,8 @@ function carryOver(w,srcKey,di,j,ds,withKids){
   const tk=ymd(mondayOf(pd(ds))), tdi=(pd(ds).getDay()+6)%7;
   const tw=S.weeks[tk] ||= blankWeek();
   const from=ymd(addDays(pd(srcKey),di)), mv=(it.mv||0)+1;
-  const copy={t:it.t,s:it.s==="prog"?"prog":"todo",n:it.n||"",from,mv,cp:mvid,...(it.who?{who:[...it.who]}:{}),...(it.lv?{lv:1}:{}),...(it.hl?{hl:it.hl}:{}),...(it.tk&&!it.lv?{tk:it.tk}:{}),...(it.lg?{lg:it.lg}:{})};
-  tw.days[tdi].items.push(copy,...kids.map(k=>({t:k.t,s:k.s==="prog"?"prog":"todo",n:k.n||"",lv:1,cp:mvid,...(k.who?{who:[...k.who]}:{}),...(k.hl?{hl:k.hl}:{}),...(k.lg?{lg:k.lg}:{})})));
+  const copy={t:it.t,s:it.s==="prog"?"prog":"todo",n:it.n||"",from,mv,cp:mvid,...(it.who?{who:[...it.who]}:{}),...(it.lv?{lv:1}:{}),...(it.hl?{hl:it.hl}:{}),...(it.tk&&!it.lv?{tk:it.tk}:{})};
+  tw.days[tdi].items.push(copy,...kids.map(k=>({t:k.t,s:k.s==="prog"?"prog":"todo",n:k.n||"",lv:1,cp:mvid,...(k.who?{who:[...k.who]}:{}),...(k.hl?{hl:k.hl}:{})})));
   it.s="moved"; it.to=ds;
   persist("weeks",srcKey,w); if(tk!==srcKey) persist("weeks",tk,tw);
 }
@@ -2379,97 +2366,6 @@ function leaveDlg(ds){
     saveLeave(); closeDlg(); render(); toast("연차를 수정했어요.");
   };
   const del=$("#lv-del"); del.onclick=()=>{ if(del.dataset.armed){ delete S.leave.uses[ds]; saveLeave(); closeDlg(); render(); toast("연차를 삭제했어요."); } else { del.dataset.armed=1; del.textContent="한 번 더 누르면 삭제"; } };
-}
-// ── 지출결의 관리장 → 주간 다이어리 붙여넣기 (한 방향) ──
-// 관리장 "다이어리용 복사" 글자: "[관리장] 2026년 12/7~12/13 …" 머리줄, "12/7(월)" 날짜 줄, "- 할 일"(✓ = 이미 상신함), "  - 하위"
-// 넣은 할 일은 lg 키로 기억: 일반 "s|이름", 서류 제출 묶음 "d|날짜", 묶음 안 하위 "c|이름" → 다시 붙여도 중복 없음
-function parseLedger(txt){
-  const h=txt.match(/\[관리장\]\s*(\d{4})년\s*(\d{1,2})\/(\d{1,2})/); if(!h) return null;
-  const year=+h[1], startM=+h[2], out=[]; let cur=null;
-  txt.split(/\r?\n/).forEach(raw=>{
-    const l=raw.replace(/\s+$/,"");
-    let m=l.match(/^\s*(\d{1,2})\/(\d{1,2})\s*\(/);
-    if(m){ const mo=+m[1]; cur=ymd(new Date(mo<startM?year+1:year,mo-1,+m[2])); return; }
-    m=l.match(/^(\s*)[-•]\s+(✓\s*)?(.+)$/); if(!m||!cur) return;
-    const it={t:m[3].trim(),done:!!m[2]};
-    if(m[1].length){ const p=out[out.length-1]; if(p&&p.ds===cur) p.kids.push(it); }
-    else out.push({ds:cur,...it,kids:[]});
-  });
-  return out;
-}
-function ledgerPlan(list){
-  const W=JSON.parse(JSON.stringify(S.weeks)), touched=new Set(), acts=[];
-  const loc=ds=>{ const d=pd(ds); return {wk:ymd(mondayOf(d)),di:Math.min(5,(d.getDay()+6)%7)}; };
-  const find=key=>{ let best=null;
-    Object.entries(W).forEach(([wk,doc])=>(doc.days||[]).forEach((d,di)=>(d.items||[]).forEach(it=>{ if(it.lg===key&&(!best||best.it.s==="moved")) best={wk,di,it}; })));
-    return best; };
-  const day=(wk,di)=>{ const doc=W[wk] ||= blankWeek(); return doc.days[di].items; };
-  const same=(f,l)=>f.wk===l.wk&&f.di===l.di;
-  const fromDs=f=>ymd(addDays(pd(f.wk),f.di));
-  const take=f=>{ const a=day(f.wk,f.di); a.splice(a.indexOf(f.it),1); touched.add(f.wk); };
-  const oldParents=new Set();
-  list.forEach(p=>{
-    const l=loc(p.ds), bundle=p.kids.length>0;
-    if(!bundle){
-      const key="s|"+p.t, f=find(key);
-      if(!f){ day(l.wk,l.di).push({t:p.t,s:p.done?"done":"todo",n:"",lg:key}); touched.add(l.wk); acts.push({k:"add",ds:p.ds,t:p.t,done:p.done}); }
-      else if(same(f,l)||f.it.s!=="todo") acts.push({k:"keep",ds:p.ds,t:f.it.t});
-      else { take(f); day(l.wk,l.di).push(f.it); touched.add(l.wk); acts.push({k:"move",ds:p.ds,from:fromDs(f),t:f.it.t}); }
-      return;
-    }
-    const pkey="d|"+p.ds; let pf=find(pkey), parent;
-    if(pf&&same(pf,l)) parent=pf.it;
-    else { parent={t:p.t,s:"todo",n:"",lg:pkey}; day(l.wk,l.di).push(parent); touched.add(l.wk); acts.push({k:"add",ds:p.ds,t:p.t}); }
-    p.kids.forEach(c=>{
-      const key="c|"+c.t, f=find(key), a=day(l.wk,l.di);
-      const putUnder=obj=>{ let j=a.indexOf(parent)+1; while(a[j]&&a[j].lv) j++; a.splice(j,0,obj); touched.add(l.wk); };
-      if(!f){ putUnder({t:c.t,s:c.done?"done":"todo",n:"",lv:1,lg:key}); acts.push({k:"add",ds:p.ds,t:c.t,sub:1,done:c.done}); return; }
-      const fa=day(f.wk,f.di), fi=fa.indexOf(f.it); let pi=fi; while(pi>0&&fa[pi].lv) pi--;
-      if(fa[pi]===parent){ acts.push({k:"keep",ds:p.ds,t:f.it.t,sub:1}); return; }
-      if(f.it.s!=="todo"){ acts.push({k:"keep",ds:p.ds,t:f.it.t,sub:1}); return; }
-      if(fa[pi]&&fa[pi].lg&&fa[pi].lg.startsWith("d|")) oldParents.add(fa[pi]);
-      take(f); putUnder(f.it); acts.push({k:"move",ds:p.ds,from:fromDs(f),t:f.it.t,sub:1});
-    });
-  });
-  // 묶음 제목 건수 맞추기 + 하위가 다 빠진 옛 묶음(아직 안 한 것)은 지움
-  Object.entries(W).forEach(([wk,doc])=>(doc.days||[]).forEach(d=>{
-    const a=d.items||[];
-    for(let i=a.length-1;i>=0;i--){ const it=a[i]; if(!it.lg||!it.lg.startsWith("d|")||it.lv) continue;
-      let n=0; for(let j=i+1;a[j]&&a[j].lv;j++) n++;
-      if(!n&&oldParents.has(it)&&it.s==="todo"){ a.splice(i,1); touched.add(wk); continue; }
-      const nt=it.t.replace(/\d+건/,n+"건"); if(n&&nt!==it.t&&it.s==="todo"){ it.t=nt; touched.add(wk); } }
-  }));
-  return {W,touched,acts};
-}
-function ledgerPasteDlg(){
-  openDlg(`<button class="dlg-x" data-close aria-label="닫기">×</button><h3>관리장 붙여넣기</h3>
-   <p class="lg-help">지출결의 관리장 달력의 <b>📋 다이어리용 복사</b>로 복사한 내용을 아래에 붙여넣으세요. 날짜에 맞춰 주간 다이어리에 할 일로 들어가요. 다시 붙여도 중복으로 생기지 않아요.</p>
-   <textarea class="inp lg-in" id="lg-in" rows="6" placeholder="[관리장] 2026년 12/7~12/13 (1파트)&#10;12/7(월)&#10;- 쿠콘-모바일 12월 이용료 상신"></textarea>
-   <div class="lg-prev" id="lg-prev"></div>
-   <div class="dlg-foot"><button class="btn" data-close>닫기</button><button class="btn btn-main" id="lg-go" disabled>넣기</button></div>`);
-  const inp=$("#lg-in"), prev=$("#lg-prev"), go=$("#lg-go"); let plan=null;
-  const dl=ds=>`${md(ds)}(${DOW[pd(ds).getDay()]})`;
-  const draw=()=>{
-    const v=inp.value.trim(); plan=null; go.disabled=true;
-    if(!v){ prev.innerHTML=""; return; }
-    const list=parseLedger(v);
-    if(!list) return prev.innerHTML=`<p class="gate-err">관리장에서 복사한 내용이 아니에요. 첫 줄이 "[관리장] 2026년 …"으로 시작해야 해요.</p>`;
-    if(!list.length) return prev.innerHTML=`<p class="lg-help">넣을 할 일이 없어요.</p>`;
-    plan=ledgerPlan(list);
-    const nAdd=plan.acts.filter(a=>a.k==="add").length, nMove=plan.acts.filter(a=>a.k==="move").length;
-    let last="";
-    prev.innerHTML=`<div class="lg-sum">새로 넣기 <b>${nAdd}</b> · 날짜 옮기기 <b>${nMove}</b> · 이미 있음 ${plan.acts.length-nAdd-nMove}</div><ul class="lg-list">${plan.acts.map(a=>{
-      const head=a.ds!==last?`<li class="lg-day">${dl(a.ds)}</li>`:""; last=a.ds;
-      const tag=a.k==="add"?`<span class="lg-k add">＋</span>`:a.k==="move"?`<span class="lg-k mv">↪ ${md(a.from)}에서</span>`:`<span class="lg-k keep">그대로</span>`;
-      return head+`<li class="${a.sub?"sub":""} ${a.k}">${tag}${a.done?"☑ ":""}${esc(a.t)}</li>`; }).join("")}</ul>`;
-    go.disabled=!(nAdd||nMove);
-  };
-  inp.oninput=draw;
-  go.onclick=()=>{ if(!plan) return;
-    plan.touched.forEach(wk=>{ S.weeks[wk]=plan.W[wk]; persist("weeks",wk,S.weeks[wk]); });
-    const nAdd=plan.acts.filter(a=>a.k==="add").length, nMove=plan.acts.filter(a=>a.k==="move").length;
-    closeDlg(); render(); toast(`관리장 할 일 ${nAdd}개를 넣었어요.${nMove?` (${nMove}개는 날짜를 옮겼어요)`:""}`); };
-  setTimeout(()=>inp.focus(),30);
 }
 function leaveKpis(y){
   const L=leaveSum(y);
