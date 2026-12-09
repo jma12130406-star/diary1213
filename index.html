@@ -14,7 +14,7 @@
   --desk:#efe1de; --paper:#fbfbfd; --paper-2:#f2f4f9; --ink:#1f2433; --ink-2:#5b6275; --ink-3:#8f95a6;
   --rule:#c9d3ea; --navy:#2c4a8c; --red:#cf3b33; --green:#2d7a4c; --line:#e3e6ef; --shadow:0 1px 2px rgba(40,30,40,.08),0 8px 24px rgba(40,30,40,.08);
   --c-ops:#2c4a8c; --c-pay:#2d7a4c; --c-meet:#7a4fb0; --c-me:#c4517a; --c-note:#c77a1c; --c-none:#8f95a6;
-  --off-bg:#fde9e7; --today:#fff4c7; --c-leave:#13807f; --leave-bg:#e2f3f1; --st-prog-bg:#dcf2e3; --st-done-bg:#fbe1ec; --who-bg:91%; --who-fg:32%; --who-bd:82%; --day-sep:#8d9dc2;
+  --off-bg:#fde9e7; --today:#fff4c7; --c-leave:#13807f; --leave-bg:#e2f3f1; --st-prog-bg:#dcf2e3; --st-done-bg:#fbe1ec; --st-plan-bg:#eaedf4; --who-bg:91%; --who-fg:32%; --who-bd:82%; --day-sep:#8d9dc2;
   --f-ui:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
   --f-head:"Gowun Batang","Nanum Myeongjo",serif;
   --f-hand:var(--f-ui);
@@ -23,12 +23,12 @@
   --desk:#1b1a20; --paper:#24262e; --paper-2:#2b2e38; --ink:#e8eaf1; --ink-2:#aeb4c4; --ink-3:#7c8395;
   --rule:#3a4560; --navy:#8aa6e6; --red:#ff7b70; --green:#6bc98f; --line:#363a46; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
   --c-ops:#8aa6e6; --c-pay:#6bc98f; --c-meet:#b996e8; --c-me:#f08db0; --c-note:#f0b260; --c-none:#7c8395;
-  --off-bg:#3d2626; --today:#3d3820; --c-leave:#62cfc6; --leave-bg:#1d3634; --st-prog-bg:#1f3a2a; --st-done-bg:#43263a; --who-bg:24%; --who-fg:82%; --who-bd:34%; --day-sep:#56658c; color-scheme:dark}}
+  --off-bg:#3d2626; --today:#3d3820; --c-leave:#62cfc6; --leave-bg:#1d3634; --st-prog-bg:#1f3a2a; --st-done-bg:#43263a; --st-plan-bg:#323642; --who-bg:24%; --who-fg:82%; --who-bd:34%; --day-sep:#56658c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --desk:#1b1a20; --paper:#24262e; --paper-2:#2b2e38; --ink:#e8eaf1; --ink-2:#aeb4c4; --ink-3:#7c8395;
   --rule:#3a4560; --navy:#8aa6e6; --red:#ff7b70; --green:#6bc98f; --line:#363a46; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
   --c-ops:#8aa6e6; --c-pay:#6bc98f; --c-meet:#b996e8; --c-me:#f08db0; --c-note:#f0b260; --c-none:#7c8395;
-  --off-bg:#3d2626; --today:#3d3820; --c-leave:#62cfc6; --leave-bg:#1d3634; --st-prog-bg:#1f3a2a; --st-done-bg:#43263a; --who-bg:24%; --who-fg:82%; --who-bd:34%; --day-sep:#56658c; color-scheme:dark}
+  --off-bg:#3d2626; --today:#3d3820; --c-leave:#62cfc6; --leave-bg:#1d3634; --st-prog-bg:#1f3a2a; --st-done-bg:#43263a; --st-plan-bg:#323642; --who-bg:24%; --who-fg:82%; --who-bd:34%; --day-sep:#56658c; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--desk);color:var(--ink);font-family:var(--f-ui);font-size:14px}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -243,6 +243,16 @@ select.inp,input.inp,textarea.inp{border:1px solid var(--line);background:var(--
 .ev.cancel .t{text-decoration:line-through;color:var(--ink-3)}
 .ev{border-radius:4px;padding:1px 3px;cursor:pointer}
 .ev:hover{box-shadow:0 0 0 1px var(--navy)}
+/* 여러 날 업무 띠: 칸 여백·칸 경계선까지 덮어 한 줄로 이어 보이게. 예정은 점선 */
+.dwrap{overflow:clip;overflow-clip-margin:1px}
+.ev.evb,.ev.gap{height:21px;flex:none}
+.ev.gap{visibility:hidden;pointer-events:none}
+.ev.evb{border-radius:0;margin:0 -6px 0 -5px;padding:0 3px;background:var(--st-plan-bg)}
+.ev.evb.bl{margin-left:0;border-top-left-radius:4px;border-bottom-left-radius:4px}
+.ev.evb.br{margin-right:0;border-top-right-radius:4px;border-bottom-right-radius:4px}
+.ev.evb.s-예정{border:1px dashed var(--ink-3);border-left:0;border-right:0}
+.ev.evb.s-예정.bl{border-left:1px dashed var(--ink-3)} .ev.evb.s-예정.br{border-right:1px dashed var(--ink-3)}
+.ev.evb:hover{box-shadow:none} .ev.evb.hov{box-shadow:inset 0 1px 0 var(--navy),inset 0 -1px 0 var(--navy)}
 .ev.s-진행중,.kcard.s-진행중{background:var(--st-prog-bg)}
 .ev.s-완료,.kcard.s-완료{background:var(--st-done-bg)}
 .ev .st{font-size:12px;width:14px;flex:none;text-align:center}
@@ -1259,8 +1269,11 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 window.addEventListener("focus",checkDayChange);
 window.addEventListener("pageshow",checkDayChange);
 
-function evRow(t){ const c=CAT_COLOR[t.cat]||CAT_COLOR[""];
-  return `<div class="ev s-${t.status} ${t.status==="취소"?"cancel":""}" data-tid="${t.id}" title="${esc(t.name)}${t.time?" · "+esc(t.time):""}"><span class="st" style="color:${ST_COLOR[t.status]}">${ST_ICON[t.status]||""}</span><span class="dot" style="background:${c}"></span><span class="t">${esc(t.name)}</span>${t.desc?`<span class="dsc" title="상세 내용 있음">≡</span>`:""}${t.rec?`<span class="rp" title="반복 일정">↻</span>`:""}</div>`; }
+/* seg: 여러 날 업무 띠 조각 {label:이름 표시, l:시작일(왼쪽 둥글게), r:종료일(오른쪽 둥글게)} */
+function evRow(t,seg){ const c=CAT_COLOR[t.cat]||CAT_COLOR[""];
+  const bar=seg?` evb${seg.l?" bl":""}${seg.r?" br":""}${seg.label?"":" cont"}`:"";
+  const body=(!seg||seg.label)?`<span class="st" style="color:${ST_COLOR[t.status]}">${ST_ICON[t.status]||""}</span><span class="dot" style="background:${c}"></span><span class="t">${esc(t.name)}</span>${t.desc?`<span class="dsc" title="상세 내용 있음">≡</span>`:""}${t.rec?`<span class="rp" title="반복 일정">↻</span>`:""}`:"";
+  return `<div class="ev s-${t.status} ${t.status==="취소"?"cancel":""}${bar}" data-tid="${t.id}" title="${esc(t.name)}${seg?` · ${md(t.start)}~${md(t.end)}`:""}${t.time?" · "+esc(t.time):""}">${body}</div>`; }
 
 /* 1. month */
 function rMonth(){
@@ -1270,27 +1283,40 @@ function rMonth(){
   const work=mt.filter(t=>!isOff(t));
   const cnt=s=>work.filter(t=>t.status===s).length;
   const today=todayStr();
-  let cells="";
+  let cells="", lane=new Map();
+  const isMulti=t=>t.start && t.end && t.end>t.start;
   for(let i=0;i<42;i++){
     const d=addDays(start,i), ds=ymd(d);
     if(i===35 && d.getMonth()!==m) break;
+    if(i%7===0){ // 주마다 여러 날 업무의 줄(lane)을 정해 띠가 같은 높이로 이어지게
+      const ws=ds, we=ymd(addDays(d,6)), ends=[]; lane=new Map();
+      all().filter(t=>isMulti(t) && t.start<=we && t.end>=ws)
+        .sort((a,b)=>a.start.localeCompare(b.start)||b.end.localeCompare(a.end)||(a.time||"").localeCompare(b.time||""))
+        .forEach(t=>{ const s=t.start<ws?ws:t.start, e=t.end>we?we:t.end; let L=ends.findIndex(x=>x<s); if(L<0) L=ends.length; ends[L]=e; lane.set(t.id,L); });
+    }
     const ts=all().filter(t=>covers(t,ds)).sort((a,b)=>(isOff(b)-isOff(a))||(a.time||"").localeCompare(b.time||""));
+    const slots=[]; ts.forEach(t=>{ if(isMulti(t)&&lane.has(t.id)) slots[lane.get(t.id)]=evRow(t,{label:ds===t.start||d.getDay()===0,l:ds===t.start,r:ds===t.end}); });
+    const rows=[...Array.from(slots,x=>x||`<div class="ev gap" aria-hidden="true"></div>`), ...ts.filter(t=>!(isMulti(t)&&lane.has(t.id))).map(t=>evRow(t))];
+    const hidden=rows.slice(3).filter(r=>!r.includes(" gap")).length;
     const hol=holName(ds), lv=leaveOn(ds), off=ts.some(isOff)||!!hol;
     const cls=["day",d.getMonth()!==m?"out":"",d.getDay()===0?"sun":"",d.getDay()===6?"sat":"",off?"off":"",lv&&!off?"leave":"",ds===today?"today":""].join(" ");
     const wd=(d.getDay()+6)%7, wk=S.weeks[ymd(mondayOf(d))], its=(wd<5&&wk&&wk.days[wd])?wk.days[wd].items.filter(x=>x.s!=="cancel"&&x.t):[];
     const tdone=its.filter(x=>x.s==="done").length;
     const badge=its.length?`<span class="tdb ${tdone===its.length?"all":""}" title="주간 할 일 ${tdone}/${its.length} 완료 · 눌러서 주간 다이어리로 이동">☑ ${tdone}/${its.length}</span>`:"";
-    const many=ts.length>3;
-    cells+=`<div class="${cls}${many?" many":""}" data-day="${ds}" role="button" tabindex="0" aria-label="${d.getMonth()+1}월 ${d.getDate()}일"><div class="dwrap"><span class="num">${d.getDate()}${hol?`<span class="hol">${esc(hol)}</span>`:""}${lv?lvTag(lv):""}${badge}</span>${ts.map((t,k)=>k<3?evRow(t):evRow(t).replace('class="ev ','class="ev xtra ')).join("")}${many?`<span class="more">+${ts.length-3}개 더</span>`:""}</div></div>`;
+    const many=hidden>0;
+    cells+=`<div class="${cls}${many?" many":""}" data-day="${ds}" role="button" tabindex="0" aria-label="${d.getMonth()+1}월 ${d.getDate()}일"><div class="dwrap"><span class="num">${d.getDate()}${hol?`<span class="hol">${esc(hol)}</span>`:""}${lv?lvTag(lv):""}${badge}</span>${rows.map((r,k)=>k<3?r:r.replace('class="ev ','class="ev xtra ')).join("")}${many?`<span class="more">+${hidden}개 더</span>`:""}</div></div>`;
   }
   $("#view").innerHTML=`<section class="sheet">
    <div class="sheet-head"><div class="titlenav"><button class="arrow" id="mp" aria-label="이전 달">‹</button><h2><button class="titlebtn" id="mpick" aria-haspopup="dialog" title="달 선택">${y}년 ${m+1}월<span class="caret">▾</span></button></h2><button class="arrow" id="mn" aria-label="다음 달">›</button>${ym(S.cur)===ym(new Date())?"":`<button class="btn btn-xs" id="mt">이번 달</button>`}</div>
     <div class="nav"><button class="btn" id="rulemgr">반복 일정</button><button class="btn" id="holmgr">공휴일 관리</button><a class="btn" href="https://claude.ai/artifact/36ivSyBvSVugn9SuFR4gEq#calendar" target="_blank" rel="noopener" title="지출결의 관리장 달력을 새 탭에서 열어요">지출결의 관리장 ↗</a></div></div>
    <div class="mstats"><span><b>${work.length}</b>업무</span><span><b>${cnt("완료")}</b>완료</span><span><b>${cnt("진행중")+cnt("예정")}</b>예정·진행</span><span><b>${cnt("취소")}</b>취소</span><span><b>${work.filter(t=>kindOf(t)==="지시").length}</b>지시</span><span><b>${work.filter(t=>t.cat==="회의").length}</b>회의</span></div>
    <div class="cal-scroll"><div class="cal">${DOW.map(d=>`<div class="dow">${d}</div>`).join("")}${cells}</div></div>
-   <div class="legend" style="margin-top:12px;align-items:center"><button class="btn btn-xs" id="catmgr">업무분류 편집</button>${CATS.map(c=>`<span><i class="dot" style="background:${CAT_COLOR[c]}"></i>${c}</span>`).join("")}<span>· ${STATUSES.map(s=>ST_ICON[s]+" "+s).join("  ")}</span><span>· ☑ 3/5 = 주간 다이어리 할 일 완료/전체 (누르면 그 주로 이동)</span><span>· 날짜를 누르면 그날 업무를 보고 추가할 수 있어요</span></div>
+   <div class="legend" style="margin-top:12px;align-items:center"><button class="btn btn-xs" id="catmgr">업무분류 편집</button>${CATS.map(c=>`<span><i class="dot" style="background:${CAT_COLOR[c]}"></i>${c}</span>`).join("")}<span>· ${STATUSES.map(s=>ST_ICON[s]+" "+s).join("  ")}</span><span>· 여러 날 업무는 띠로 이어져요(예정은 점선)</span><span>· ☑ 3/5 = 주간 다이어리 할 일 완료/전체 (누르면 그 주로 이동)</span><span>· 날짜를 누르면 그날 업무를 보고 추가할 수 있어요</span></div>
   </section>`;
   $("#mp").onclick=()=>{S.cur=new Date(y,m-1,1);render();}; $("#mn").onclick=()=>{S.cur=new Date(y,m+1,1);render();}; $("#mpick").onclick=e=>{ e.stopPropagation(); if($("#pop")&&popState?.key==="mpick") return dismissWho(); monthPicker($("#mpick")); }; if($("#mt")) $("#mt").onclick=()=>{S.cur=new Date();render();};
+  // 띠 조각 하나에 마우스를 올리면 같은 업무의 띠 전체를 강조
+  $("#view").querySelectorAll(".ev.evb").forEach(el=>{ const same=()=>$("#view").querySelectorAll(`.ev.evb[data-tid="${CSS.escape(el.dataset.tid)}"]`);
+    el.onmouseenter=()=>same().forEach(x=>x.classList.add("hov")); el.onmouseleave=()=>same().forEach(x=>x.classList.remove("hov")); });
   // drag & drop schedules between days
   let drag=null; const dayEls=[...$("#view").querySelectorAll(".day")];
   $("#view").querySelectorAll(".ev[data-tid]").forEach(ev=>{
